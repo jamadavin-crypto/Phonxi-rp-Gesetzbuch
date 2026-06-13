@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PHONIX RP | Paragrafen Code</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+font-family:'Rajdhani',sans-serif;
+background:#05070c;
+color:white;
+}
+
+header{
+padding:70px 20px;
+text-align:center;
+background:radial-gradient(circle at top,#0a2a4a,#05070c);
+}
+
+h1{
+font-size:60px;
+color:#00b7ff;
+}
+
+input{
+width:60%;
+padding:14px;
+margin-top:20px;
+border:none;
+border-radius:10px;
+font-size:18px;
+}
+
+.container{
+padding:50px 10%;
+}
+
+.section{
+font-size:32px;
+color:#00b7ff;
+margin:40px 0 20px;
+border-left:5px solid #00b7ff;
+padding-left:15px;
+}
+
+.law{
+background:rgba(255,255,255,0.05);
+padding:14px;
+margin:8px 0;
+border-radius:10px;
+border:1px solid rgba(255,255,255,0.08);
+cursor:pointer;
+transition:0.2s;
+}
+
+.law:hover{
+border-color:#00b7ff;
+transform:scale(1.01);
+}
+
+.tag{
+color:#00b7ff;
+font-weight:bold;
+margin-right:6px;
+}
+
+/* MODAL */
+.modal{
+display:none;
+position:fixed;
+inset:0;
+background:rgba(0,0,0,0.85);
+justify-content:center;
+align-items:center;
+}
+
+.modal-content{
+background:#0b1220;
+padding:25px;
+width:60%;
+border-radius:12px;
+border:1px solid #00b7ff;
+}
+
+.close{
+float:right;
+cursor:pointer;
+color:red;
+font-size:20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>PHONIX RP PARAGRAFEN CODEX</h1>
+<p>FULL STATE LAW SYSTEM – STGB STYLE</p>
+
+<input id="search" onkeyup="search()" placeholder="🔍 § Gesetze, STVO, Polizei suchen...">
+</header>
+
+<div class="container">
+
+<!-- 🟦 GRUNDRECHTE -->
+<div class="section">🟦 GRUNDRECHTE</div>
+
+<div class="law" onclick="openModal('§1 Menschenwürde','Die Würde des Menschen ist unantastbar und steht unter staatlichem Schutz.')"><span class="tag">§1</span>Menschenwürde</div>
+
+<div class="law" onclick="openModal('§2 Freiheit','Jeder Bürger hat das Recht auf persönliche Freiheit innerhalb der gesetzlichen Grenzen.')"><span class="tag">§2</span>Freiheit</div>
+
+<div class="law" onclick="openModal('§3 Schweigerecht','Niemand ist verpflichtet, sich selbst zu belasten.')"><span class="tag">§3</span>Schweigerecht</div>
+
+<div class="law" onclick="openModal('§4 Anwalt','Jeder Beschuldigte hat Anspruch auf rechtlichen Beistand.')"><span class="tag">§4</span>Anwalt</div>
+
+<!-- 🚦 STVO -->
+<div class="section">🚦 STRASSENVERKEHR (STVO)</div>
+
+<div class="law" onclick="openModal('§50 Geschwindigkeit','Überhöhte Geschwindigkeit im Straßenverkehr ist verboten.')"><span class="tag">§50</span>Geschwindigkeit</div>
+
+<div class="law" onclick="openModal('§51 Flucht','Flucht vor der Polizei im Straßenverkehr ist strafbar.')"><span class="tag">§51</span>Flucht</div>
+
+<div class="law" onclick="openModal('§52 Gefährdung','Gefährliches Fahrverhalten ist untersagt.')"><span class="tag">§52</span>Gefährdung</div>
+
+<div class="law" onclick="openModal('§53 Rennen','Illegale Straßenrennen sind verboten.')"><span class="tag">§53</span>Rennen</div>
+
+<div class="law" onclick="openModal('§54 Alkohol','Fahren unter Einfluss von Alkohol oder Drogen ist verboten.')"><span class="tag">§54</span>Alkohol</div>
+
+<!-- 🔴 STRAFRECHT -->
+<div class="section">🔴 STRAFRECHT</div>
+
+<div class="law" onclick="openModal('§100 Straftat','Jede rechtswidrige Handlung ist strafbar.')"><span class="tag">§100</span>Straftat</div>
+
+<div class="law" onclick="openModal('§101 Körperverletzung','Die körperliche Schädigung einer Person ist verboten.')"><span class="tag">§101</span>Körperverletzung</div>
+
+<div class="law" onclick="openModal('§102 Mord','Die vorsätzliche Tötung eines Menschen wird streng bestraft.')"><span class="tag">§102</span>Mord</div>
+
+<div class="law" onclick="openModal('§103 Raub','Die Wegnahme fremden Eigentums mit Gewalt ist strafbar.')"><span class="tag">§103</span>Raub</div>
+
+<!-- 🚔 POLIZEI -->
+<div class="section">🚔 POLIZEI & STAAT</div>
+
+<div class="law" onclick="openModal('§150 Polizeigewalt','Polizeiliche Gewalt darf nur verhältnismäßig eingesetzt werden.')"><span class="tag">§150</span>Gewalt</div>
+
+<div class="law" onclick="openModal('§151 Festnahme','Jede Festnahme muss dokumentiert und begründet sein.')"><span class="tag">§151</span>Festnahme</div>
+
+<!-- 📦 150 EXTRA PARAGRAFEN -->
+<div class="section">📦 ZUSATZPARAGRAFEN (§200–§350)</div>
+
+<div id="extra"></div>
+
+</div>
+
+<!-- MODAL -->
+<div id="modal" class="modal">
+<div class="modal-content">
+<span class="close" onclick="closeModal()">✖</span>
+<h2 id="title"></h2>
+<p id="text"></p>
+</div>
+</div>
+
+<script>
+
+/* ---------- 150 PARAGRAFEN ---------- */
+
+let container = document.getElementById("extra");
+
+let laws = [
+"Eigentum darf nur durch richterlichen Beschluss entzogen werden.",
+"Notrufmissbrauch ist strafbar.",
+"Beamtenbestechung ist verboten.",
+"Cyberkriminalität wird verfolgt.",
+"Falschaussage gegenüber Behörden ist strafbar.",
+"Identitätsbetrug ist verboten.",
+"Korruption im Staatsdienst ist untersagt.",
+"Illegale Waffenlager werden beschlagnahmt.",
+"Schutz der öffentlichen Sicherheit hat höchste Priorität.",
+"Bürger müssen bei Verkehrskontrollen kooperieren."
+];
+
+for(let i=0;i<150;i++){
+
+let id = 200 + i;
+let text = laws[i % laws.length];
+
+let div=document.createElement("div");
+div.className="law";
+
+div.innerHTML=`<span class="tag">§${id}</span> ${text}`;
+
+div.onclick=function(){
+openModal("§"+id, text);
+};
+
+container.appendChild(div);
+}
+
+/* ---------- MODAL ---------- */
+
+function openModal(t,x){
+document.getElementById("modal").style.display="flex";
+document.getElementById("title").innerText=t;
+document.getElementById("text").innerText=x;
+}
+
+function closeModal(){
+document.getElementById("modal").style.display="none";
+}
+
+/* ---------- SEARCH ---------- */
+
+function search(){
+let input=document.getElementById("search").value.toLowerCase();
+let laws=document.getElementsByClassName("law");
+
+for(let i=0;i<laws.length;i++){
+laws[i].style.display=laws[i].innerText.toLowerCase().includes(input)?"block":"none";
+}
+}
+
+window.onclick=function(e){
+if(e.target==document.getElementById("modal")) closeModal();
+}
+
+</script>
+
+</body>
+</html>
